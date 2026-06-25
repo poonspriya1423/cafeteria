@@ -1,0 +1,460 @@
+/* No Cap Cafe Owner Dashboard Styles */
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Syne:wght@700;800&family=Fira+Code:wght@400;600&display=swap');
+
+:root {
+  --bg-dark: #f8efe7;
+  --bg-card: rgba(255, 250, 244, 0.9);
+  --border-glass: rgba(122, 75, 42, 0.16);
+  --neon-green: #6d8b4f;
+  --neon-cyan: #a66f44;
+  --neon-magenta: #8b5e3c;
+  --neon-purple: #c98a45;
+  --text-main: #3f2b1d;
+  --text-muted: #7a5d44;
+}
+
+body {
+  background: linear-gradient(135deg, #fffaf4 0%, #f4e4d0 100%);
+  color: var(--text-main);
+  font-family: 'Outfit', sans-serif;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+}
+
+/* Header Dashboard */
+.dashboard-header {
+  border-bottom: 1px solid var(--border-glass);
+  background: rgba(255, 250, 244, 0.9);
+  backdrop-filter: blur(10px);
+  padding: 1.2rem 2.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.dashboard-title {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.dashboard-title span {
+  color: var(--neon-cyan);
+}
+
+.back-btn {
+  background: transparent;
+  border: 1.5px solid var(--border-glass);
+  color: var(--text-main);
+  padding: 0.5rem 1.2rem;
+  border-radius: 50px;
+  cursor: pointer;
+  font-weight: 600;
+  text-decoration: none;
+  font-size: 0.9rem;
+  transition: all 0.2s ease;
+}
+
+.back-btn:hover {
+  border-color: var(--neon-magenta);
+  color: var(--neon-magenta);
+  box-shadow: 0 0 10px rgba(255, 0, 127, 0.15);
+}
+
+/* Dashboard Body Container */
+.dashboard-container {
+  max-width: 1500px;
+  margin: 0 auto;
+  padding: 2rem 2.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+/* Grid of Metrics */
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.5rem;
+}
+
+.metric-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-glass);
+  border-radius: 20px;
+  padding: 1.8rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  backdrop-filter: blur(10px);
+  position: relative;
+  overflow: hidden;
+}
+
+.metric-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 4px;
+  height: 100%;
+}
+
+.metric-card.cyan::before { background: var(--neon-cyan); }
+.metric-card.magenta::before { background: var(--neon-magenta); }
+.metric-card.purple::before { background: var(--neon-purple); }
+.metric-card.green::before { background: var(--neon-green); }
+
+.metric-info h4 {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.metric-value {
+  font-size: 2.2rem;
+  font-weight: 800;
+  margin-top: 0.5rem;
+  font-family: 'Syne', sans-serif;
+}
+
+.metric-icon {
+  font-size: 2.2rem;
+  opacity: 0.3;
+}
+
+.metric-card.cyan .metric-icon { color: var(--neon-cyan); }
+.metric-card.magenta .metric-icon { color: var(--neon-magenta); }
+.metric-card.purple .metric-icon { color: var(--neon-purple); }
+.metric-card.green .metric-icon { color: var(--neon-green); }
+
+/* Main Dashboard splits */
+.dashboard-grid-split {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 2rem;
+}
+
+@media (max-width: 1100px) {
+  .dashboard-grid-split {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Sections/Panels */
+.panel {
+  background: var(--bg-card);
+  border: 1px solid var(--border-glass);
+  border-radius: 24px;
+  padding: 2rem;
+  backdrop-filter: blur(10px);
+  display: flex;
+  flex-direction: column;
+}
+
+.panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+  border-bottom: 1px solid var(--border-glass);
+  padding-bottom: 1rem;
+}
+
+.panel-header h3 {
+  font-family: 'Syne', sans-serif;
+  font-size: 1.25rem;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+/* Tables configuration */
+.table-container {
+  overflow-x: auto;
+  max-height: 400px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+th {
+  color: var(--text-muted);
+  font-weight: 600;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  padding: 0.8rem 1rem;
+  border-bottom: 1.5px solid var(--border-glass);
+}
+
+td {
+  padding: 1rem;
+  font-size: 0.95rem;
+  border-bottom: 1px solid var(--border-glass);
+}
+
+tr:hover td {
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.badge {
+  padding: 4px 10px;
+  border-radius: 100px;
+  font-size: 0.75rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.badge-confirmed {
+  background: rgba(57, 255, 20, 0.1);
+  color: var(--neon-green);
+  border: 1px solid var(--neon-green);
+}
+
+/* ML Predictor Section */
+.ml-panel {
+  background: linear-gradient(135deg, rgba(157,0,255,0.05), rgba(0,240,255,0.05));
+  border: 1px solid rgba(0, 240, 255, 0.15);
+}
+
+.ml-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.ml-inputs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.ml-inputs input, .ml-inputs select {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border-glass);
+  color: white;
+  padding: 0.8rem 1rem;
+  border-radius: 12px;
+  font-family: inherit;
+  font-size: 0.95rem;
+}
+
+.ml-inputs input:focus, .ml-inputs select:focus {
+  border-color: var(--neon-cyan);
+  outline: none;
+}
+
+.btn-predict {
+  background: linear-gradient(135deg, var(--neon-cyan), var(--neon-purple));
+  color: #07070c;
+  border: none;
+  font-weight: 800;
+  padding: 0.8rem;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-predict:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(0, 240, 255, 0.3);
+}
+
+.prediction-result {
+  border: 1px solid var(--border-glass);
+  border-radius: 16px;
+  padding: 1.5rem;
+  background: rgba(0, 0, 0, 0.2);
+  display: none;
+}
+
+.prediction-result.active {
+  display: block;
+}
+
+.prediction-header {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  margin-bottom: 0.5rem;
+}
+
+.prediction-value-large {
+  font-family: 'Syne', sans-serif;
+  font-size: 3.5rem;
+  font-weight: 800;
+  color: var(--neon-magenta);
+}
+
+.prediction-advice {
+  margin-top: 1rem;
+  font-size: 0.95rem;
+  color: var(--neon-cyan);
+  background: rgba(0, 240, 255, 0.05);
+  padding: 0.8rem 1.2rem;
+  border-radius: 10px;
+  border-left: 3px solid var(--neon-cyan);
+  line-height: 1.4;
+}
+
+/* Chat logs tracking terminal */
+.terminal-window {
+  background: #020205;
+  border: 1px solid var(--border-glass);
+  border-radius: 16px;
+  padding: 1rem;
+  height: 380px;
+  display: flex;
+  flex-direction: column;
+}
+
+.terminal-header {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-bottom: 0.8rem;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+  padding-bottom: 0.5rem;
+}
+
+.terminal-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.dot-red { background: #ff5f56; }
+.dot-yellow { background: #ffbd2e; }
+.dot-green { background: #27c93f; }
+
+.terminal-title {
+  font-family: 'Fira Code', monospace;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin-left: 0.5rem;
+}
+
+.terminal-body {
+  font-family: 'Fira Code', monospace;
+  font-size: 0.8rem;
+  overflow-y: auto;
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  padding-right: 0.5rem;
+}
+
+/* Custom Scrollbar for terminal */
+.terminal-body::-webkit-scrollbar {
+  width: 4px;
+}
+.terminal-body::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 4px;
+}
+
+.terminal-log-row {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.4;
+}
+
+.log-meta {
+  color: var(--neon-purple);
+  font-size: 0.75rem;
+  font-weight: bold;
+}
+
+.log-meta span {
+  color: var(--text-muted);
+}
+
+.log-message {
+  color: #fff;
+  margin-top: 0.2rem;
+}
+
+.log-message.user-text {
+  color: var(--neon-cyan);
+}
+
+.log-message.bot-text {
+  color: #e2e2e9;
+}
+
+/* Manual ML Training Panel */
+.retrain-action-container {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.btn-retrain {
+  background: transparent;
+  color: var(--neon-green);
+  border: 1.5px solid var(--neon-green);
+  padding: 0.8rem;
+  border-radius: 12px;
+  cursor: pointer;
+  font-weight: 800;
+  transition: all 0.2s ease;
+  font-family: inherit;
+}
+
+.btn-retrain:hover {
+  background: var(--neon-green);
+  color: #07070c;
+  box-shadow: 0 0 15px rgba(57, 255, 20, 0.3);
+}
+
+.retrain-console {
+  background: #020205;
+  border: 1px solid var(--border-glass);
+  border-radius: 12px;
+  padding: 1rem;
+  font-family: 'Fira Code', monospace;
+  font-size: 0.8rem;
+  color: var(--neon-green);
+  min-height: 80px;
+  max-height: 120px;
+  overflow-y: auto;
+}
+
+/* Charts container */
+.charts-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 2rem;
+}
+
+@media (max-width: 900px) {
+  .charts-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.chart-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-glass);
+  border-radius: 24px;
+  padding: 2rem;
+  height: 350px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}

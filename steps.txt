@@ -1,0 +1,148 @@
+========================================================================
+                      NO CAP CAFE - PROJECT DOCUMENTATION
+========================================================================
+This document details the step-by-step implementation process and running
+instructions for the "No Cap Cafe" MVP Web Application.
+
+------------------------------------------------------------------------
+1. PROJECT OVERVIEW & ARCHITECTURE
+------------------------------------------------------------------------
+The application is designed as a split-architecture system to make hosting 
+and deployment extremely clean:
+- Backend: Built in Python using Flask. Integrates a PostgreSQL database 
+  (designed for Supabase but supports MySQL or SQLite fallbacks), an ML model 
+  using scikit-learn, a GenAI Chatbot using Google Gemini, and a weekly scheduler.
+- Frontend: A fully responsive, modern GenZ-aesthetic static application using 
+  HTML, CSS (neon, glassmorphism, responsive designs), and Vanilla JS.
+- Local Execution: Flask is configured to serve the frontend folder locally on 
+  port 5000 so the entire stack runs under a single command for testing.
+
+------------------------------------------------------------------------
+2. SYSTEM DIRECTORY STRUCTURE
+------------------------------------------------------------------------
+cafeteria/
+├── backend/
+│   ├── app.py               # Core Flask API server (serves frontend, routes CORS, scheduler)
+│   ├── config.py            # Environment configurations loader
+│   ├── models.py            # SQLAlchemy database models
+│   ├── init_db.py           # Database setup script (tables creation, seeding, ML prep)
+│   ├── ml_model.py          # Machine Learning Seat occupancy regressor module
+│   ├── chatbot.py           # Gemini AI "VibeBrew AI" chatbot (Hinglish/fallback engine)
+│   └── requirements.txt     # Backend python dependencies list
+├── frontend/
+│   ├── index.html           # Customer Portal (Traditional scrollable website layout)
+│   ├── dashboard.html       # Owner dashboard interface (Analytics charts, chat logs, ML panel)
+│   ├── css/
+│   │   ├── style.css        # Premium GenZ styled CSS (Neon, glassmorphism, responsive)
+│   │   └── dashboard.css    # Metrics, charts, table layout stylings for dashboard
+│   ├── js/
+│   │   ├── main.js          # Customer page operations, shopping cart, AJAX chatbot interactions
+│   │   └── dashboard.js     # Analytics loading, Chart.js integrations, ML prediction actions
+│   └── images/
+│       └── cafe_hero.png    # AI-generated aesthetic cafe visual
+├── .env                     # Configuration file (Supabase URI, Gemini API key, Ports)
+└── steps.txt                # This documentation guide
+
+------------------------------------------------------------------------
+3. DATABASE SCHEMA & STORAGE (PostgreSQL / Supabase)
+------------------------------------------------------------------------
+We use SQLAlchemy to coordinate database connections, allowing seamless usage of 
+Supabase PostgreSQL or fallback options (SQLite/MySQL). Tables defined:
+1. `customers`
+   - Store customer info: name, email, phone, created_at.
+2. `bookings`
+   - Store table bookings: customer_id, booking_date, time_slot, guests, status, created_at.
+3. `orders`
+   - Store menu purchases: customer_id, items (JSON string of items list), total_amount, status, created_at.
+4. `conversations`
+   - Store chat tracker logs: session_id, sender ('user' / 'bot'), message, created_at.
+5. `booking_history_ml`
+   - Seed data representing past booking occupancies for training the machine learning model.
+
+------------------------------------------------------------------------
+4. MACHINE LEARNING SEAT OCCUPANCY MODEL
+------------------------------------------------------------------------
+- Feature Engineering: The model learns how slot occupancy fluctuates based on:
+  - `day_of_week` (0-6 representation, e.g., Friday vs. Monday)
+  - `hour` (24-hour integer slot, e.g., 20 for 8:00 PM)
+  - `month` (1-12 integer slot, reflecting seasonal changes)
+  - `is_weekend` (1 if slot falls on peak Fri/Sat/Sun, 0 otherwise)
+- Model type: `RandomForestRegressor` from `scikit-learn`.
+- Output: Predicts occupancy percentage (0.0% to 100.0%) for any future slot.
+- Staff Prep Recommendation:
+  - < 60% : Normal operational staffing. Standard inventory.
+  - 65%-80%: Moderate booking levels. Extra barista scheduled, boba prep increased.
+  - >= 85%: CRITICAL: 90%+ Booking Expected! Schedule extra staff, double milk/boba inventory, and prep serving tables in advance! 🚨🔥
+- Auto-Retraining: Powered by `Flask-APScheduler`. Every Sunday at 11:59 PM, it queries real booking logs from the database, converts guests to occupancy percentages (`guests / 50 total capacity * 100`), appends them to the historical data, and retrains the model. Can also be manually triggered on the dashboard.
+
+------------------------------------------------------------------------
+5. VIBEBREW AI - DRINK CHATBOT (Gemini + Hinglish)
+------------------------------------------------------------------------
+- Powered by `gemini-1.5-flash` model.
+- Instructed via a system prompt to reply in a mix of Hindi and English (Hinglish) using GenZ slang.
+- Evaluates what the customer likes (e.g., sweet, cold, hot, bitter) and recommends exactly 2-3 drinks from the cafe's menu.
+- Conversational tracking: Saves all user messages and AI responses in the database under unique session IDs.
+- Drink Extractor & Actionable Pills: Backend searches text replies for menu names and returns a structured array of drinks so the frontend can dynamically render "Add to Cart" buttons directly in the chat bubbles!
+- Floating Chatbot Widget: A floating round bubble in the bottom right corner of the website. Clicking it opens a beautiful, compact chat assistant for quick inquiries and recommendations.
+- Fallback Mode: If no Gemini API key is provided, a smart keyword matching module checks for vibes (sweet, cold, strong, coffee, healthy) and replies in Hinglish with relevant suggestions, keeping the app fully functional offline.
+
+------------------------------------------------------------------------
+6. STEPS FOR LOCAL RUNNING
+------------------------------------------------------------------------
+Follow these simple commands to start the project on your machine:
+
+Step 1: Install Python dependencies
+$ pip install -r backend/requirements.txt
+
+Step 2: Create a local database instance
+By default, the `.env` file uses SQLite (`sqlite:///cafeteria.db`) which requires 
+zero configuration and creates a database file on your machine immediately.
+(If you want to use Supabase, see Section 7 below before proceeding).
+
+Step 3: Run the database initializer
+This creates the tables, inserts 600 rows of synthetic past booking data, 
+and trains the initial ML predictor model.
+$ python backend/init_db.py
+
+Step 4: Start the Flask Backend Server
+$ python backend/app.py
+
+Step 5: Open your browser
+Go to `http://localhost:5000` to interact with the customer portal.
+Go to `http://localhost:5000/dashboard.html` to review owner analytics and predictions.
+
+------------------------------------------------------------------------
+7. DEPLOYMENT & PRODUCTION PROCEDURES
+------------------------------------------------------------------------
+
+A. SUPABASE SETUP (Database):
+1. Register a free account on https://supabase.com.
+2. Create a new project named "No Cap Cafe".
+3. Under Project Settings -> Database -> Connection String, copy the **URI** connection string.
+4. Replace the `DATABASE_URL` line in your `.env` file with your connection string:
+   DATABASE_URL=postgresql://postgres:[password]@db.[project-id].supabase.co:5432/postgres
+5. Re-run `python backend/init_db.py` to create tables and seed them on Supabase!
+
+B. BACKEND DEPLOYMENT ON RENDER (API Server):
+1. Sign up on https://render.com.
+2. Select "New" -> "Web Service".
+3. Connect your GitHub repository containing the cafeteria codebase.
+4. Configure service settings:
+   - Environment: `Python`
+   - Build Command: `pip install -r backend/requirements.txt`
+   - Start Command: `gunicorn --chdir backend app:app`
+5. Click "Advanced" -> Add Environment Variables:
+   - `DATABASE_URL` = (Your Supabase postgresql URI)
+   - `GEMINI_API_KEY` = (Your Gemini API Key from Google AI Studio)
+6. Render will build and deploy. Copy the generated Web Service URL (e.g. `https://nocap-cafe-backend.onrender.com`).
+
+C. FRONTEND DEPLOYMENT ON VERCEL (Static Hosting):
+1. Open `frontend/js/main.js` and `frontend/js/dashboard.js`.
+2. Locate the line: `const RENDER_BACKEND_URL = "https://nocap-cafe-backend.onrender.com";`
+3. Replace the placeholder URL with your actual Render URL generated in step B-6.
+4. Sign up on https://vercel.com.
+5. Create a "New Project" and import your Github repository.
+6. Set the **Root Directory** of Vercel project to `frontend/`.
+7. Click Deploy!
+8. Vercel will host your static customer site and dashboard, sending secure cross-origin (CORS) calls to the backend on Render.
+========================================================================

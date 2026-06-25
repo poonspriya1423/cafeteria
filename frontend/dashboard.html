@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>No Cap Cafe | Owner Dashboard</title>
+  
+  <!-- CDNs for icons, fonts and Chart.js -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="stylesheet" href="/css/dashboard.css">
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="dashboard-header">
+    <div class="dashboard-title">
+      <i class="fa-solid fa-gauge-high"></i> Owner <span>Dashboard</span>
+    </div>
+    <div>
+      <a href="/" class="back-btn"><i class="fa-solid fa-arrow-left"></i> Back to Cafe Portal</a>
+    </div>
+  </header>
+
+  <!-- Container -->
+  <div class="dashboard-container">
+    
+    <!-- 4 Stats Cards -->
+    <div class="metrics-grid">
+      <div class="metric-card cyan">
+        <div class="metric-info">
+          <h4>Total Revenue</h4>
+          <div class="metric-value" id="stat-revenue">Rs. 0</div>
+        </div>
+        <i class="fa-solid fa-indian-rupee-sign metric-icon"></i>
+      </div>
+      
+      <div class="metric-card magenta">
+        <div class="metric-info">
+          <h4>Total Orders</h4>
+          <div class="metric-value" id="stat-orders">0</div>
+        </div>
+        <i class="fa-solid fa-cart-shopping metric-icon"></i>
+      </div>
+      
+      <div class="metric-card purple">
+        <div class="metric-info">
+          <h4>Total Bookings</h4>
+          <div class="metric-value" id="stat-bookings">0</div>
+        </div>
+        <i class="fa-solid fa-calendar-check metric-icon"></i>
+      </div>
+      
+      <div class="metric-card green">
+        <div class="metric-info">
+          <h4>Vibe Customers</h4>
+          <div class="metric-value" id="stat-customers">0</div>
+        </div>
+        <i class="fa-solid fa-users metric-icon"></i>
+      </div>
+    </div>
+
+    <!-- Main Content Split Grid -->
+    <div class="dashboard-grid-split">
+      
+      <!-- LEFT SECTION: Charts and Tables -->
+      <div style="display: flex; flex-direction: column; gap: 2rem;">
+        
+        <!-- Charts Grid -->
+        <div class="charts-grid">
+          <div class="chart-card">
+            <h3 style="font-family: 'Syne', sans-serif; font-size: 1.1rem; margin-bottom: 1rem;"><i class="fa-solid fa-chart-bar" style="color: var(--neon-cyan)"></i> Weekly Booking Volume</h3>
+            <div style="flex-grow: 1; position: relative; height: 250px;">
+              <canvas id="bookingsChart"></canvas>
+            </div>
+          </div>
+          
+          <div class="chart-card">
+            <h3 style="font-family: 'Syne', sans-serif; font-size: 1.1rem; margin-bottom: 1rem;"><i class="fa-solid fa-chart-pie" style="color: var(--neon-magenta)"></i> Top Drinks Distribution</h3>
+            <div style="flex-grow: 1; position: relative; height: 250px;">
+              <canvas id="drinksChart"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <!-- Recent Bookings Table -->
+        <div class="panel">
+          <div class="panel-header">
+            <h3><i class="fa-solid fa-calendar-days" style="color: var(--neon-cyan)"></i> Recent Slot Bookings</h3>
+            <span style="color: var(--text-muted); font-size: 0.85rem;" id="booking-table-count">Showing last 10</span>
+          </div>
+          <div class="table-container">
+            <table>
+              <thead>
+                <tr>
+                  <th>Customer</th>
+                  <th>Phone</th>
+                  <th>Date</th>
+                  <th>Time Slot</th>
+                  <th>Guests</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="bookings-table-body">
+                <!-- Seeded/Fetched dynamically -->
+                <tr>
+                  <td colspan="6" style="text-align: center; color: var(--text-muted);">Fetching bookings database...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Recent Orders Table -->
+        <div class="panel">
+          <div class="panel-header">
+            <h3><i class="fa-solid fa-receipt" style="color: var(--neon-magenta)"></i> Recent Orders</h3>
+            <span style="color: var(--text-muted); font-size: 0.85rem;" id="order-table-count">Showing last 10</span>
+          </div>
+          <div class="table-container">
+            <table>
+              <thead>
+                <tr>
+                  <th>Customer</th>
+                  <th>Items Ordered</th>
+                  <th>Total Amount</th>
+                  <th>Date & Time</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="orders-table-body">
+                <!-- Seeded/Fetched dynamically -->
+                <tr>
+                  <td colspan="5" style="text-align: center; color: var(--text-muted);">Fetching orders database...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- RIGHT SECTION: ML Occupancy Predictor and Live Logs -->
+      <div style="display: flex; flex-direction: column; gap: 2rem;">
+        
+        <!-- ML Panel -->
+        <div class="panel ml-panel">
+          <div class="panel-header" style="border-bottom-color: rgba(0, 240, 255, 0.15)">
+            <h3><i class="fa-solid fa-brain" style="color: var(--neon-purple)"></i> ML Seat Occupancy Predictor</h3>
+          </div>
+          
+          <div class="ml-grid">
+            <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 0.5rem;">Select a date/time to predict seat occupancy and prepare resources ahead of time.</p>
+            
+            <div class="ml-inputs">
+              <div style="display: flex; flex-direction: column; gap: 0.4rem;">
+                <label style="font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase;">Select Date</label>
+                <input type="date" id="predict-date">
+              </div>
+              <div style="display: flex; flex-direction: column; gap: 0.4rem;">
+                <label style="font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase;">Time Slot</label>
+                <select id="predict-time">
+                  <option value="10:00">10:00 AM</option>
+                  <option value="12:00">12:00 PM</option>
+                  <option value="14:00">02:00 PM</option>
+                  <option value="16:00">04:00 PM</option>
+                  <option value="18:00" selected>06:00 PM</option>
+                  <option value="20:00">08:00 PM</option>
+                  <option value="22:00">10:00 PM</option>
+                </select>
+              </div>
+            </div>
+            
+            <button class="btn-predict" onclick="fetchSeatOccupancyPrediction()">Calculate Prep Needs</button>
+            
+            <!-- Result Panel -->
+            <div class="prediction-result" id="prediction-result-box">
+              <div class="prediction-header">Predicted Seat Occupancy</div>
+              <div class="prediction-value-large" id="predict-percentage">0%</div>
+              <div style="font-size: 0.9rem; margin-top: 0.3rem;" id="predict-seats">Est. 0 seats out of 50 booked</div>
+              <div class="prediction-advice" id="predict-advice">
+                Loading recommendations...
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Automatic Retraining Control -->
+        <div class="panel">
+          <div class="panel-header">
+            <h3><i class="fa-solid fa-rotate" style="color: var(--neon-green)"></i> Auto-Retraining Model</h3>
+          </div>
+          <div class="retrain-action-container">
+            <p style="color: var(--text-muted); font-size: 0.9rem; margin: 0;">Weekly retraining is scheduled for <b>Sunday 11:59 PM</b>. You can also trigger manual retraining to test updates instantly.</p>
+            <button class="btn-retrain" id="btn-manual-retrain" onclick="triggerManualRetraining()">Train Model Now</button>
+            <div class="retrain-console" id="retrain-console-output">
+              Console: Ready to execute retraining process...
+            </div>
+          </div>
+        </div>
+
+        <!-- Live Chatbot logs track console -->
+        <div class="panel">
+          <div class="panel-header">
+            <h3><i class="fa-solid fa-terminal" style="color: var(--neon-cyan)"></i> Live Chatbot Tracker</h3>
+          </div>
+          <div class="terminal-window">
+            <div class="terminal-header">
+              <span class="terminal-dot dot-red"></span>
+              <span class="terminal-dot dot-yellow"></span>
+              <span class="terminal-dot dot-green"></span>
+              <span class="terminal-title">conversations_db_stream</span>
+            </div>
+            <div class="terminal-body" id="chatbot-logs-body">
+              <!-- Rendered dynamically -->
+              <div class="terminal-log-row">
+                <span class="log-meta">[SYSTEM] <span>13:49:00</span></span>
+                <span class="log-message">Conversations logger initialized. Waiting for customer requests...</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- Javascript -->
+  <script src="/js/dashboard.js"></script>
+</body>
+</html>

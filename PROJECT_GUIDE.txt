@@ -1,0 +1,343 @@
+============================================================
+NO CAP CAFE - COMPLETE PROJECT GUIDE
+============================================================
+
+Project Name: No Cap Cafe
+Type: Full-stack cafe website with booking, ordering, chatbot, and ML-based seat occupancy prediction
+
+------------------------------------------------------------
+1. PROJECT OVERVIEW
+------------------------------------------------------------
+No Cap Cafe is a modern cafe web application that combines:
+- A stylish customer-facing website for browsing drinks, booking seats, placing orders, and chatting with an AI assistant
+- An owner dashboard for viewing bookings, orders, charts, and ML predictions
+- A backend built with Flask and SQLAlchemy
+- A simple machine learning model that predicts seat occupancy for future time slots
+- A chatbot that recommends drinks using Gemini AI or fallback logic
+- A menu with 25+ cafe items including coffees, mocktails, savory items, and desserts
+- A soft pink and purple cafe-themed interface with a light chatbot experience
+
+The project is built so that the frontend and backend can work together smoothly, and it can be run locally or deployed to the web.
+
+------------------------------------------------------------
+2. MAIN TECHNOLOGIES USED
+------------------------------------------------------------
+Frontend:
+- HTML
+- CSS
+- JavaScript (Vanilla JS)
+- Font Awesome icons
+- Chart.js for dashboard charts
+
+Backend:
+- Python
+- Flask
+- Flask-SQLAlchemy
+- Flask-CORS
+- Flask-APScheduler
+- scikit-learn
+- Google Generative AI (Gemini)
+
+Database:
+- SQLite by default
+- PostgreSQL/Supabase compatible through SQLAlchemy
+
+------------------------------------------------------------
+3. PROJECT FOLDER STRUCTURE
+------------------------------------------------------------
+cafeteria/
+│
+├── backend/
+│   ├── app.py
+│   ├── chatbot.py
+│   ├── config.py
+│   ├── init_db.py
+│   ├── ml_model.py
+│   ├── models.py
+│   └── requirements.txt
+│
+├── frontend/
+│   ├── index.html
+│   ├── dashboard.html
+│   ├── css/
+│   │   ├── style.css
+│   │   └── dashboard.css
+│   ├── js/
+│   │   ├── main.js
+│   │   └── dashboard.js
+│   └── images/
+│
+├── instance/
+├── .env
+├── steps.txt
+└── PROJECT_GUIDE.txt
+
+------------------------------------------------------------
+4. FRONTEND EXPLANATION
+------------------------------------------------------------
+4.1 Main customer page
+File: frontend/index.html
+Purpose:
+- Shows the landing page for visitors
+- Contains sections for home, menu, booking, about, and contact
+- Includes the shopping cart modal
+- Includes the floating chatbot widget
+
+Main features:
+- Hero section with cafe-themed content
+- Menu section with expanded item cards and polished visuals
+- Booking form for table reservation with dedicated section styling
+- About section
+- Contact section
+- Cart modal for ordering drinks
+- Chatbot widget for drink suggestions with a light pastel interface
+
+4.2 Owner dashboard page
+File: frontend/dashboard.html
+Purpose:
+- Shows analytics for the cafe owner
+- Displays revenue, orders, bookings, customers, charts, recent tables, and ML prediction results
+
+Main features:
+- Metrics cards
+- Booking volume chart
+- Drink distribution chart
+- Recent bookings table
+- Recent orders table
+- ML occupancy predictor panel
+- Auto-retraining model button
+- Live chatbot tracker panel
+
+4.3 Frontend styling
+Files:
+- frontend/css/style.css
+- frontend/css/dashboard.css
+
+Purpose:
+- Defines the full visual design of the website
+- Controls colors, fonts, spacing, cards, forms, buttons, and layout
+- The current design uses a light pink, purple, and warm cafe-inspired look
+
+4.4 Frontend JavaScript logic
+Files:
+- frontend/js/main.js
+- frontend/js/dashboard.js
+
+Purpose:
+- Handles client-side interactions
+- Fetches the menu from the backend
+- Adds items to cart
+- Sends booking and order requests
+- Connects the chatbot UI to the backend
+- Loads dashboard analytics from API endpoints
+- Sends ML prediction requests
+
+------------------------------------------------------------
+5. BACKEND EXPLANATION
+------------------------------------------------------------
+5.1 Main Flask app
+File: backend/app.py
+Purpose:
+- Runs the Flask backend server
+- Defines all API routes
+- Connects the frontend to the database and AI logic
+
+Main responsibilities:
+- Serve the frontend pages locally
+- Handle menu requests
+- Handle new bookings
+- Handle placing orders
+- Handle chatbot requests
+- Handle owner dashboard statistics
+- Handle seat occupancy prediction
+- Schedule weekly ML retraining
+
+5.2 Database models
+File: backend/models.py
+Purpose:
+- Defines the database structure using SQLAlchemy
+
+Main models:
+- Customer
+  - Stores name, email, phone, and creation time
+- Booking
+  - Stores booking date, time slot, guests, status, and customer reference
+- Order
+  - Stores order items, total amount, status, and customer reference
+- Conversation
+  - Stores chatbot conversation logs
+- BookingHistoryML
+  - Stores historical occupancy data used for model training
+
+5.3 Environment configuration
+File: backend/config.py
+Purpose:
+- Loads environment variables such as database URL and Gemini API key
+- Keeps sensitive information separate from code
+
+5.4 Database initialization
+File: backend/init_db.py
+Purpose:
+- Creates database tables
+- Seeds initial data
+- Prepares the ML training dataset
+
+5.5 Machine learning model
+File: backend/ml_model.py
+Purpose:
+- Trains and predicts seat occupancy
+- Uses a RandomForestRegressor model from scikit-learn
+- Predicts occupancy percentage for a future booking time
+
+5.6 Chatbot logic
+File: backend/chatbot.py
+Purpose:
+- Provides drink recommendations based on user input
+- Uses Gemini AI if an API key is available
+- Falls back to a rule-based response if Gemini is not configured
+
+Main features:
+- Understands user intent such as cold, sweet, hot, healthy, strong, and coffee
+- Recommends drinks from the menu
+- Returns suggested drink names so the frontend can show add-to-cart actions
+- Supports a friendly fallback response when the Gemini API is unavailable
+
+------------------------------------------------------------
+6. MAIN API ROUTES
+------------------------------------------------------------
+The backend exposes these important endpoints:
+
+GET /api/menu
+- Returns the full drink menu
+
+POST /api/book
+- Creates a new booking
+- Validates name, email, phone, date, time, guests
+- Prevents overbooking for the same time slot
+
+POST /api/order
+- Saves a new customer order
+
+POST /api/chatbot
+- Sends a user message to the chatbot
+- Stores conversation history
+- Returns AI reply and suggested drinks
+- Works locally through the Flask backend and is used by the floating chatbot widget
+
+GET /api/predict
+- Returns seat occupancy prediction for a selected date and time slot
+
+GET /api/dashboard-stats
+- Returns summary statistics for owner metrics
+
+GET /api/bookings
+- Returns booking data for the dashboard tables
+
+GET /api/orders
+- Returns order data for the dashboard tables
+
+GET /api/chatbot-logs
+- Returns conversation logs for the live tracker
+
+------------------------------------------------------------
+7. DATABASE FLOW
+------------------------------------------------------------
+When a customer:
+- Books a table, the booking is saved in the bookings table
+- Places an order, the order is saved in the orders table
+- Chats with the AI, the message is stored in the conversations table
+- The ML model uses booking history to predict future occupancy
+
+This creates a connected system where customer actions affect analytics and predictions.
+
+------------------------------------------------------------
+8. MACHINE LEARNING EXPLANATION
+------------------------------------------------------------
+The occupancy prediction feature is designed to help the owner prepare staffing and inventory.
+
+The model uses features such as:
+- Day of week
+- Hour of the day
+- Month
+- Weekend indicator
+
+It estimates how busy the cafe will be at a selected future time.
+
+Prediction categories:
+- Low occupancy: normal staffing
+- Medium occupancy: extra help and prep may be needed
+- High occupancy: urgent staffing and inventory preparation needed
+
+------------------------------------------------------------
+9. HOW THE FRONTEND AND BACKEND WORK TOGETHER
+------------------------------------------------------------
+1. The frontend page loads in the browser.
+2. JavaScript requests data from backend API endpoints.
+3. The backend processes the request using Flask routes.
+4. Data is read or written through SQLAlchemy models.
+5. The backend returns JSON responses to the frontend.
+6. The frontend updates the UI dynamically.
+
+Example:
+- When a user clicks Add on a drink, the frontend adds it to the cart locally and later sends the order to the backend.
+- When a user books a slot, the frontend sends booking data to /api/book.
+- When a user opens the chatbot, the frontend sends a message to /api/chatbot.
+
+------------------------------------------------------------
+10. HOW TO RUN THE PROJECT LOCALLY
+------------------------------------------------------------
+Step 1: Install Python dependencies
+- pip install -r backend/requirements.txt
+
+Step 2: Create or update the .env file
+- Make sure your database URL and Gemini API key are set if needed
+
+Step 3: Initialize the database
+- python backend/init_db.py
+
+Step 4: Start the Flask server
+- python backend/app.py
+
+Step 5: Open the website
+- Customer portal: http://localhost:5000/
+- Dashboard: http://localhost:5000/dashboard
+
+------------------------------------------------------------
+11. IMPORTANT FILE REFERENCES
+------------------------------------------------------------
+Main files you may want to edit:
+- frontend/index.html -> customer landing page structure
+- frontend/css/style.css -> main page styling
+- frontend/dashboard.html -> owner dashboard structure
+- frontend/css/dashboard.css -> dashboard styling
+- frontend/js/main.js -> customer page UI logic
+- frontend/js/dashboard.js -> dashboard logic
+- backend/app.py -> core backend routes and logic
+- backend/models.py -> database schema
+- backend/chatbot.py -> AI recommendations
+- backend/ml_model.py -> occupancy prediction model
+- backend/init_db.py -> database setup and seeding
+
+------------------------------------------------------------
+12. NOTES ABOUT THE CURRENT DESIGN
+------------------------------------------------------------
+The current frontend styling has been updated to a light, aesthetic, warm cafe theme with:
+- soft pink and purple accents
+- cream and light background tones
+- cozy, modern cafe visuals
+- more elegant and attractive typography and buttons
+
+This makes the website feel more visually premium and aesthetically pleasing.
+
+------------------------------------------------------------
+13. SUMMARY
+------------------------------------------------------------
+No Cap Cafe is a full-stack web application that combines:
+- a beautiful cafe website
+- table booking
+- digital ordering
+- AI chatbot recommendations
+- owner dashboard analytics
+- ML-based occupancy prediction
+
+It is a strong example of a modern web application with frontend, backend, database, AI, and data science components working together.

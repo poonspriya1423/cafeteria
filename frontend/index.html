@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>No Cap Cafe | Vibe Check Your Caffeine</title>
+  
+  <!-- CDNs for icons, fonts and animation templates -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+  <!-- Background neon spots for premium dark glow -->
+  <div class="glow-spot glow-cyan"></div>
+  <div class="glow-spot glow-magenta"></div>
+
+  <!-- Header Navigation -->
+  <header>
+    <div class="nav-container">
+      <a class="logo" href="#home">NO CAP CAFE</a>
+      <nav>
+        <ul>
+          <li><a href="#home" class="active">Home</a></li>
+          <li><a href="#menu">Menu</a></li>
+          <li><a href="#booking">Slot Booking</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="nav-right">
+        <button class="cart-icon-btn" onclick="toggleCartModal()" title="View Cart">
+          <i class="fa-solid fa-bag-shopping"></i>
+          <span class="cart-badge" id="cart-count">0</span>
+        </button>
+        <a href="/dashboard" class="nav-dashboard-link">Owner Console</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- HOME SECTION -->
+  <section id="home">
+    <div class="hero-content">
+      <div class="hero-text">
+        <div class="hero-subtitle-tag">� A dreamy pink cafe experience</div>
+        <h1>Where <span>Soft Pink Vibes</span> Meet Bold Coffee Dreams</h1>
+        <p>Welcome to No Cap Cafe, where every sip feels dreamy, every corner feels warm, and our AI recommends your next drink based on your mood. No Cap.</p>
+        <div class="hero-buttons">
+          <a href="#menu" class="btn btn-primary">Explore The Menu</a>
+          <a href="#booking" class="btn btn-secondary">Book Your Spot</a>
+        </div>
+      </div>
+      <div class="hero-image-container">
+        <div class="hero-image">
+          <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=900&q=80" alt="Warm coffee shop interior with cozy cafe ambience">
+        </div>
+        <div class="hero-tag"><i class="fa-solid fa-mug-saucer"></i> Freshly Brewed Daily</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- MENU SECTION -->
+  <section id="menu">
+    <div class="section-hero">
+      <div>
+        <h2 class="page-title">The Aesthetic Menu</h2>
+        <p class="page-subtitle">Handcrafted drinks that lowkey hit different. Tap to add to your cart.</p>
+      </div>
+      <div class="section-hero-image">
+        <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=900&q=80" alt="Cozy cafe menu display">
+      </div>
+    </div>
+    <div class="menu-grid" id="menu-container">
+      <!-- Loaded dynamically by main.js -->
+    </div>
+  </section>
+
+  <!-- SLOT BOOKING SECTION -->
+  <section id="booking">
+    <h2 class="page-title">Secure Your Table</h2>
+    <p class="page-subtitle">Don't suffer from FOMO. Book your slot in advance and vibe with us.</p>
+    
+    <div class="booking-layout">
+      <div class="booking-visual-card">
+        <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=900&q=80" alt="Warm cafe seating for booking">
+        <div class="booking-visual-content">
+          <h3>Reserve your cozy corner</h3>
+          <p>From morning coffee catchups to evening lounge sessions, we’ve got the perfect spot waiting for you.</p>
+        </div>
+      </div>
+      <div class="booking-container">
+        <form class="booking-form" id="booking-form" onsubmit="handleBookingSubmit(event)">
+          <div class="form-group">
+            <label for="booking-name">Your Full Name</label>
+            <input type="text" id="booking-name" required placeholder="e.g. Priya">
+          </div>
+          <div class="form-group">
+            <label for="booking-email">Your Email Address</label>
+            <input type="email" id="booking-email" required placeholder="e.g. mail@domain.com">
+          </div>
+          <div class="form-group">
+            <label for="booking-phone">Your Phone Number</label>
+            <input type="tel" id="booking-phone" required placeholder="e.g. +91 9876543210">
+          </div>
+          <div class="form-group">
+            <label for="booking-guests">Number of Guests</label>
+            <select id="booking-guests">
+              <option value="1">1 Person (Solo Vibe)</option>
+              <option value="2" selected>2 People (Date Vibe)</option>
+              <option value="4">4 People (Squad Vibe)</option>
+              <option value="6">6 People (Celebration Vibe)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="booking-date">Choose Date</label>
+            <input type="date" id="booking-date" required>
+          </div>
+          <div class="form-group">
+            <label for="booking-time">Time Slot</label>
+            <select id="booking-time">
+              <option value="10:00">10:00 AM (Morning Brew)</option>
+              <option value="12:00">12:00 PM (Lunch Chill)</option>
+              <option value="14:00">02:00 PM (Midday Hang)</option>
+              <option value="16:00">04:00 PM (High Tea Vibe)</option>
+              <option value="18:00">06:00 PM (Sunset Lounge)</option>
+              <option value="20:00">08:00 PM (Peak Dinner Vibe)</option>
+              <option value="22:00">10:00 PM (Late Night Vibe)</option>
+            </select>
+          </div>
+          <button type="submit" class="booking-submit-btn">Confirm Booking</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT SECTION -->
+  <section id="about">
+    <div class="about-grid">
+      <div class="about-text">
+        <h2>We are lowkey the best hangout spot.</h2>
+        <p>No Cap Cafe isn't just about high-quality ingredients; it's a mood. We designed this space for creators, thinkers, and GenZ vibesters who want premium beverages without the pretentious attitude.</p>
+        <p>Every corner is Instagram-worthy, every drink is hand-poured, and our chatbot VibeBrew AI is always ready to suggest your next custom mix based on your feelings.</p>
+        <div class="about-highlights">
+          <div class="highlight-box">
+            <h4>No Placeholders</h4>
+            <p>What you see is what you get. Elite presentation is our baseline standard, period.</p>
+          </div>
+          <div class="highlight-box">
+            <h4>GenAI Powered</h4>
+            <p>Ask our chatbot for custom flavors in Hindi or English, and watch it suggest drink recommendations.</p>
+          </div>
+        </div>
+      </div>
+      <div>
+        <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=900&q=80" alt="Real cafe interior with warm lighting" style="width: 100%; border-radius: 30px; border: 1px solid var(--border-glass); box-shadow: 0 15px 30px rgba(122, 75, 42, 0.14);">
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CONTACT SECTION -->
+  <section id="contact">
+    <h2 class="page-title">Hit Us Up</h2>
+    <p class="page-subtitle">Got questions? Collabs? Or just want to say hi? Write to us.</p>
+    <div class="contact-grid">
+      <div class="contact-info">
+        <h3>Connect With The Squad</h3>
+        <p>We are always open to feedback. Drop by or shoot us a text!</p>
+        <ul class="contact-details">
+          <li><i class="fa-solid fa-location-dot"></i> Cyber Hub, Floor 2, Gurugram, India</li>
+          <li><i class="fa-solid fa-phone"></i> +91 99999 88888</li>
+          <li><i class="fa-solid fa-envelope"></i> hello@nocapcafe.com</li>
+          <li><i class="fa-brands fa-instagram"></i> @nocap.cafe (Shareable vibes)</li>
+        </ul>
+      </div>
+      <form class="contact-form" onsubmit="event.preventDefault(); alert('Message sent! We will DM you shortly. ✨'); this.reset();">
+        <div class="form-group">
+          <label>Your Name</label>
+          <input type="text" placeholder="e.g. Priya" required>
+        </div>
+        <div class="form-group">
+          <label>Instagram Handle</label>
+          <input type="text" placeholder="e.g. @priya_vibes" required>
+        </div>
+        <div class="form-group">
+          <label>Message</label>
+          <input type="text" placeholder="e.g. Wanna host a creator meetup!" required style="padding-bottom: 3rem;">
+        </div>
+        <button type="submit" class="booking-submit-btn" style="width: auto; align-self: flex-start; padding: 0.8rem 2rem;">Send DM</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- CART MODAL -->
+  <div class="modal" id="cart-modal">
+    <div class="modal-content">
+      <button class="modal-close" onclick="toggleCartModal()">&times;</button>
+      <h3 class="modal-title">Your Order</h3>
+      
+      <div id="cart-items-container">
+        <!-- Rendered dynamically -->
+      </div>
+      
+      <div id="cart-checkout-form" style="display: none;">
+        <h4 style="margin-bottom: 1rem; color: var(--neon-magenta); font-family: var(--font-heading); font-size: 0.95rem;">Checkout Info</h4>
+        <div class="form-group" style="margin-bottom: 0.8rem;">
+          <input type="text" id="order-name" required placeholder="Your Name">
+        </div>
+        <div class="form-group" style="margin-bottom: 0.8rem;">
+          <input type="email" id="order-email" required placeholder="Your Email">
+        </div>
+        <div class="form-group" style="margin-bottom: 1rem;">
+          <input type="tel" id="order-phone" required placeholder="Your Phone Number">
+        </div>
+      </div>
+      
+      <div id="cart-empty-msg" style="text-align: center; color: var(--text-muted); margin: 2rem 0;">
+        Your cart is empty, bestie. Grab some drinks! 🥤
+      </div>
+      
+      <div class="cart-total-section" id="cart-total-container" style="display: none;">
+        <span>Total:</span>
+        <span class="menu-price" id="cart-total-amount">Rs. 0</span>
+      </div>
+      
+      <button class="booking-submit-btn" id="btn-checkout" onclick="proceedToCheckout()" style="display: none;">Checkout</button>
+      
+      <!-- Instagram share box after checkout -->
+      <div class="share-card-container" id="share-card-container" style="display: none;">
+        <div class="share-card-title">Share Your Vibe!</div>
+        <div class="share-card-subtitle">Instagram Story caption generated</div>
+        <div class="share-drink-vibe" id="share-drink-text">"Drinking Neon Matcha Latte at @nocap.cafe! 🍵✨"</div>
+        <button class="copy-caption-btn" onclick="copyInstagramCaption()">Copy Caption & Share</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- FLOATING CHATBOT WIDGET -->
+  <div class="chatbot-widget">
+    <div class="chatbot-bubble" onclick="toggleChatbotPanel()" title="Chat with VibeBrew AI">
+      <i class="fa-solid fa-comments"></i>
+      <span class="chatbot-badge"></span>
+    </div>
+    
+    <div class="chatbot-panel" id="chatbot-panel">
+      <div class="chatbot-header">
+        <h3>⚡ VibeBrew <span>AI</span></h3>
+        <button class="chatbot-close-btn" onclick="toggleChatbotPanel()"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      
+      <div class="chatbot-messages" id="chatbot-messages-box">
+        <div class="chat-bubble bot">
+          Yo! Kya peena hai aaj? Sweet and cold or something hot and strong? Let me suggest some epic vibes from the menu. Hindi/English are both fine! No Cap. 😎
+        </div>
+      </div>
+      
+      <div class="chatbot-input-area">
+        <input type="text" id="chatbot-input" placeholder="e.g. Kuch thanda aur meetha chahiye..." onkeypress="handleChatEnter(event)">
+        <button class="chatbot-send-btn" onclick="sendChatMessage()"><i class="fa-solid fa-paper-plane"></i></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- JavaScript Logics -->
+  <script src="/js/main.js"></script>
+</body>
+</html>
